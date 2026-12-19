@@ -1,0 +1,12 @@
+{
+  "name": "@taskshop/stubs",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "payment": "node payment-stub.js",
+    "email": "node email-stub.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

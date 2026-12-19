@@ -1,0 +1,27 @@
+{
+  "name": "taskshop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": {
+    "packages": [
+      "frontend"
+    ],
+    "nohoist": [
+      "**/backend/**"
+    ]
+  },
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:stubs\" \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:stubs": "concurrently \"npm --prefix stubs run payment\" \"npm --prefix stubs run email\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "seed": "npm --prefix backend run seed",
+    "smoke": "node scripts/smoke.js",
+    "reset-db": "node scripts/reset-db.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prettier": "^3.10.1"
+  }
+}
